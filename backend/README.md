@@ -37,3 +37,9 @@ Thông tin đăng nhập sai hoặc thiếu token trả `401`, sai vai trò tr�
 ## Kiểm tra bản tích hợp
 
 Đăng nhập từng vai trò, lấy sự kiện, đặt một vé, quét vé đúng sự kiện, rồi quét lại cùng mã. Kết quả lần lượt là `HOP_LE` và `DA_DUNG`. Thử thêm QR sai sự kiện để xác minh mã đó vẫn quét được ở đúng cổng.
+
+## Deploy demo trên Render
+
+Blueprint `render.yaml` ở thư mục gốc. Khi kết nối repo với Render, chọn nhánh chứa Blueprint (`backend/demo-deploy` nếu PR còn mở, `main` sau khi merge). Nhập hai mật khẩu thử riêng qua biến môi trường khi Render hỏi. Sau khi deploy, dùng URL HTTPS của dịch vụ, kiểm tra `/health` và chạy thử luồng đặt vé, quét QR trong `/docs`.
+
+Gói miễn phí dùng ổ đĩa tạm. Vé demo có thể mất khi dịch vụ khởi động lại hoặc deploy phiên bản mới. Dùng dữ liệu thử trong bản này.
