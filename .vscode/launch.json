@@ -1,0 +1,10 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Event Ticket Gate (Flutter)",
+      "request": "launch",
+      "type": "dart"
+    }
+  ]
+}
