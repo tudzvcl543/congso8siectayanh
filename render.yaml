@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: congso8siectayanh-api-demo
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn main:app --host 0.0.0.0 --port "$PORT"
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.14
+      - key: DEMO_CUSTOMER_PASSWORD
+        sync: false
+      - key: DEMO_GATE_PASSWORD
+        sync: false
+      - key: DEMO_DB_PATH
+        value: /tmp/congso-demo.sqlite3
