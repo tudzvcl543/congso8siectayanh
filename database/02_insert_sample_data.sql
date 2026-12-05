@@ -1,5 +1,5 @@
 -- =========================================================
--- 03_insert_sample_data.sql
+-- 02_insert_sample_data.sql
 -- Du lieu mau co the chay sau 01_create_tables.sql
 -- Tao: 10 su kien, 4 loai ve/su kien, 300 ghe cho su kien 1,
 -- 500 ve da ban, 350 luot quet, ma giam gia va giu cho mau.
