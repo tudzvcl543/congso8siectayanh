@@ -1,4 +1,3 @@
-
 -- 1. Thong ke ma QR
 SELECT
     COUNT(*) AS tong_so_ve,
