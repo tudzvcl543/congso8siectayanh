@@ -9,10 +9,10 @@
 BEGIN;
 
 -- Don dep du lieu demo cu (chi dung cho database demo rieng).
-TRUNCATE TABLE
+(TRUNCATE TABLE
     chuyen_nhuong, quet_ve, ve, don_ve, giu_cho,
     ma_giam_gia, ghe, khu_vuc, loai_ve, su_kien, nguoi_dung
-RESTART IDENTITY CASCADE;
+RESTART IDENTITY CASCADE;)
 
 -- 100 nguoi dung mau
 INSERT INTO nguoi_dung (so_dien_thoai, vai_tro)
