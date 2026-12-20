@@ -3,7 +3,9 @@ package vn.edu.vhu.ltdd.eventmanagementadmin;
 import android.app.AlertDialog;
 import android.os.Bundle;
 import android.text.InputType;
+import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -16,6 +18,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class QuanLyVeActivity extends AppCompatActivity {
 
@@ -45,7 +48,6 @@ public class QuanLyVeActivity extends AppCompatActivity {
         danhSachLoaiVe = new ArrayList<>();
         danhSachHienThi = new ArrayList<>();
 
-        // Danh sách sự kiện mẫu
         danhSachSuKien.add("Hội chợ sinh viên 2026");
         danhSachSuKien.add("Đêm nhạc mùa đông");
         danhSachSuKien.add("Ngày hội việc làm");
@@ -70,14 +72,13 @@ public class QuanLyVeActivity extends AppCompatActivity {
 
         lvDanhSachLoaiVe.setAdapter(adapterLoaiVe);
 
-        // Khi chọn sự kiện, hiển thị loại vé của sự kiện đó
+        // Chọn sự kiện để hiển thị loại vé tương ứng
         spnSuKien.setOnItemSelectedListener(
-                new android.widget.AdapterView.OnItemSelectedListener() {
-
+                new AdapterView.OnItemSelectedListener() {
                     @Override
                     public void onItemSelected(
-                            android.widget.AdapterView<?> parent,
-                            android.view.View view,
+                            AdapterView<?> parent,
+                            View view,
                             int position,
                             long id
                     ) {
@@ -85,18 +86,60 @@ public class QuanLyVeActivity extends AppCompatActivity {
                     }
 
                     @Override
-                    public void onNothingSelected(
-                            android.widget.AdapterView<?> parent
-                    ) {
+                    public void onNothingSelected(AdapterView<?> parent) {
                     }
                 }
         );
 
-        // Nút thêm loại vé
-        btnThemLoaiVe.setOnClickListener(v -> hienThiFormThemVe());
+        // Thêm loại vé
+        btnThemLoaiVe.setOnClickListener(v -> hienThiFormLoaiVe(null));
+
+        // Nhấn vào loại vé để chỉnh sửa
+        lvDanhSachLoaiVe.setOnItemClickListener((parent, view, position, id) -> {
+            LoaiVe loaiVe = layLoaiVeDangChon(position);
+
+            if (loaiVe != null) {
+                hienThiFormLoaiVe(loaiVe);
+            }
+        });
+
+        // Nhấn giữ loại vé để xóa
+        lvDanhSachLoaiVe.setOnItemLongClickListener((parent, view, position, id) -> {
+            LoaiVe loaiVe = layLoaiVeDangChon(position);
+
+            if (loaiVe != null) {
+                xacNhanXoaLoaiVe(loaiVe);
+            }
+
+            return true;
+        });
     }
 
-    private void hienThiFormThemVe() {
+    // Lấy loại vé theo vị trí đang hiển thị
+    private LoaiVe layLoaiVeDangChon(int position) {
+
+        int suKienId = spnSuKien.getSelectedItemPosition() + 1;
+        int viTri = 0;
+
+        for (LoaiVe ve : danhSachLoaiVe) {
+
+            if (ve.getSuKienId() == suKienId) {
+
+                if (viTri == position) {
+                    return ve;
+                }
+
+                viTri++;
+            }
+        }
+
+        return null;
+    }
+
+    // Form thêm hoặc chỉnh sửa loại vé
+    private void hienThiFormLoaiVe(LoaiVe loaiVe) {
+
+        boolean dangChinhSua = loaiVe != null;
 
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
@@ -108,14 +151,24 @@ public class QuanLyVeActivity extends AppCompatActivity {
         EditText edtTen = taoONhap("Tên loại vé (VD: Vé VIP)");
         EditText edtGia = taoONhap("Giá vé (VNĐ)");
         EditText edtSoLuong = taoONhap("Số lượng vé");
+        EditText edtMoBan = taoONhap("Mở bán (VD: 2026-12-10 08:00)");
+        EditText edtDongBan = taoONhap("Đóng bán (VD: 2026-12-20 22:00)");
 
-        edtGia.setInputType(InputType.TYPE_CLASS_NUMBER |
-                InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        edtGia.setInputType(
+                InputType.TYPE_CLASS_NUMBER |
+                        InputType.TYPE_NUMBER_FLAG_DECIMAL
+        );
 
         edtSoLuong.setInputType(InputType.TYPE_CLASS_NUMBER);
 
-        EditText edtMoBan = taoONhap("Mở bán (VD: 2026-12-10 08:00)");
-        EditText edtDongBan = taoONhap("Đóng bán (VD: 2026-12-20 22:00)");
+        // Nếu đang sửa thì điền thông tin cũ vào form
+        if (dangChinhSua) {
+            edtTen.setText(loaiVe.getTen());
+            edtGia.setText(String.valueOf(loaiVe.getGia()));
+            edtSoLuong.setText(String.valueOf(loaiVe.getSoLuong()));
+            edtMoBan.setText(loaiVe.getMoBanLuc());
+            edtDongBan.setText(loaiVe.getDongBanLuc());
+        }
 
         layout.addView(edtTen);
         layout.addView(edtGia);
@@ -124,10 +177,10 @@ public class QuanLyVeActivity extends AppCompatActivity {
         layout.addView(edtDongBan);
 
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle("Thêm loại vé")
+                .setTitle(dangChinhSua ? "Chỉnh sửa loại vé" : "Thêm loại vé")
                 .setView(scrollView)
                 .setNegativeButton("Hủy", null)
-                .setPositiveButton("Thêm", null)
+                .setPositiveButton(dangChinhSua ? "Lưu" : "Thêm", null)
                 .create();
 
         dialog.setOnShowListener(d -> {
@@ -170,27 +223,52 @@ public class QuanLyVeActivity extends AppCompatActivity {
                                 return;
                             }
 
-                            int suKienId = spnSuKien.getSelectedItemPosition() + 1;
+                            if (dangChinhSua) {
 
-                            LoaiVe loaiVe = new LoaiVe(
-                                    idTiepTheo++,
-                                    suKienId,
-                                    ten,
-                                    gia,
-                                    soLuong,
-                                    0,
-                                    moBan,
-                                    dongBan
-                            );
+                                // Không cho giảm số lượng xuống thấp hơn số vé đã bán
+                                if (soLuong < loaiVe.getDaBan()) {
+                                    Toast.makeText(this,
+                                            "Số lượng không được nhỏ hơn số vé đã bán!",
+                                            Toast.LENGTH_LONG).show();
+                                    return;
+                                }
 
-                            danhSachLoaiVe.add(loaiVe);
+                                loaiVe.capNhat(
+                                        ten,
+                                        gia,
+                                        soLuong,
+                                        moBan,
+                                        dongBan
+                                );
+
+                                Toast.makeText(this,
+                                        "Cập nhật loại vé thành công!",
+                                        Toast.LENGTH_SHORT).show();
+
+                            } else {
+
+                                int suKienId =
+                                        spnSuKien.getSelectedItemPosition() + 1;
+
+                                LoaiVe veMoi = new LoaiVe(
+                                        idTiepTheo++,
+                                        suKienId,
+                                        ten,
+                                        gia,
+                                        soLuong,
+                                        0,
+                                        moBan,
+                                        dongBan
+                                );
+
+                                danhSachLoaiVe.add(veMoi);
+
+                                Toast.makeText(this,
+                                        "Thêm loại vé thành công!",
+                                        Toast.LENGTH_SHORT).show();
+                            }
 
                             hienThiDanhSachLoaiVe();
-
-                            Toast.makeText(this,
-                                    "Thêm loại vé thành công!",
-                                    Toast.LENGTH_SHORT).show();
-
                             dialog.dismiss();
 
                         } catch (NumberFormatException e) {
@@ -209,6 +287,7 @@ public class QuanLyVeActivity extends AppCompatActivity {
 
         EditText editText = new EditText(this);
         editText.setHint(hint);
+
         editText.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
@@ -229,7 +308,11 @@ public class QuanLyVeActivity extends AppCompatActivity {
 
                 String thongTin =
                         "Tên vé: " + ve.getTen()
-                                + "\nGiá: " + String.format("%,.0f", ve.getGia()) + " VNĐ"
+                                + "\nGiá: " + String.format(
+                                Locale.getDefault(),
+                                "%,.0f",
+                                ve.getGia()
+                        ) + " VNĐ"
                                 + "\nTổng số lượng: " + ve.getSoLuong()
                                 + "\nĐã bán: " + ve.getDaBan()
                                 + "\nCòn lại: " + ve.getSoLuongConLai()
@@ -241,5 +324,50 @@ public class QuanLyVeActivity extends AppCompatActivity {
         }
 
         adapterLoaiVe.notifyDataSetChanged();
+    }
+
+    private void xacNhanXoaLoaiVe(LoaiVe loaiVe) {
+
+        new AlertDialog.Builder(this)
+                .setTitle("Xóa loại vé")
+                .setMessage("Bạn có chắc chắn muốn xóa loại vé \""
+                        + loaiVe.getTen() + "\" không?")
+                .setNegativeButton("Hủy", null)
+                .setPositiveButton("Xóa", (dialog, which) -> {
+
+                    // Lưu vị trí ban đầu để có thể khôi phục đúng thứ tự
+                    int viTriBanDau = danhSachLoaiVe.indexOf(loaiVe);
+
+                    if (viTriBanDau == -1) {
+                        return;
+                    }
+
+                    // Xóa loại vé
+                    danhSachLoaiVe.remove(loaiVe);
+                    hienThiDanhSachLoaiVe();
+
+                    // Hiện thông báo cho phép hoàn tác
+                    new AlertDialog.Builder(this)
+                            .setTitle("Đã xóa loại vé")
+                            .setMessage("Loại vé \"" + loaiVe.getTen()
+                                    + "\" đã được xóa. Bạn có muốn khôi phục không?")
+                            .setNegativeButton("Đóng", null)
+                            .setPositiveButton("Hoàn tác", (undoDialog, undoWhich) -> {
+
+                                // Khôi phục vé về đúng vị trí ban đầu
+                                danhSachLoaiVe.add(
+                                        Math.min(viTriBanDau, danhSachLoaiVe.size()),
+                                        loaiVe
+                                );
+
+                                hienThiDanhSachLoaiVe();
+
+                                Toast.makeText(this,
+                                        "Đã khôi phục loại vé!",
+                                        Toast.LENGTH_SHORT).show();
+                            })
+                            .show();
+                })
+                .show();
     }
 }
