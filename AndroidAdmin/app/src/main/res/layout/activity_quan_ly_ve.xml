@@ -30,6 +30,7 @@
         android:id="@+id/spnSuKien"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:minHeight="48dp"
         android:background="#FFFFFF"
         android:padding="10dp" />
 
@@ -38,9 +39,95 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="+ Thêm loại vé"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="12dp"
         android:backgroundTint="#0468D7"
         android:textColor="#FFFFFF" />
+
+    <!-- KHU VỰC THỐNG KÊ -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="THỐNG KÊ BÁN VÉ"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#222222"
+        android:paddingTop="15dp"
+        android:paddingBottom="8dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:padding="10dp"
+        android:elevation="2dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvTongSoVe"
+                android:layout_width="0dp"
+                android:layout_height="65dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Tổng số vé: 0"
+                android:textColor="#0468D7"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:background="#EAF2FF" />
+
+            <TextView
+                android:id="@+id/tvDaBan"
+                android:layout_width="0dp"
+                android:layout_height="65dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Đã bán: 0"
+                android:textColor="#16834A"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:background="#E9F7EF"
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:id="@+id/tvConLai"
+                android:layout_width="0dp"
+                android:layout_height="65dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Còn lại: 0"
+                android:textColor="#D17A00"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:background="#FFF5E5" />
+
+            <TextView
+                android:id="@+id/tvTyLeBan"
+                android:layout_width="0dp"
+                android:layout_height="65dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Tỷ lệ bán: 0%"
+                android:textColor="#7542A6"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:background="#F3EBFA"
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
 
     <TextView
         android:layout_width="match_parent"
@@ -49,8 +136,8 @@
         android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="#222222"
-        android:paddingTop="20dp"
-        android:paddingBottom="10dp" />
+        android:paddingTop="15dp"
+        android:paddingBottom="8dp" />
 
     <ListView
         android:id="@+id/lvDanhSachLoaiVe"

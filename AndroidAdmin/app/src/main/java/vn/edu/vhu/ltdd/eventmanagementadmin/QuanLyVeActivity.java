@@ -14,6 +14,7 @@ import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.Toast;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -25,6 +26,11 @@ public class QuanLyVeActivity extends AppCompatActivity {
     Spinner spnSuKien;
     Button btnThemLoaiVe;
     ListView lvDanhSachLoaiVe;
+
+    TextView tvTongSoVe;
+    TextView tvDaBan;
+    TextView tvConLai;
+    TextView tvTyLeBan;
 
     ArrayList<String> danhSachSuKien;
     ArrayList<LoaiVe> danhSachLoaiVe;
@@ -43,6 +49,11 @@ public class QuanLyVeActivity extends AppCompatActivity {
         spnSuKien = findViewById(R.id.spnSuKien);
         btnThemLoaiVe = findViewById(R.id.btnThemLoaiVe);
         lvDanhSachLoaiVe = findViewById(R.id.lvDanhSachLoaiVe);
+
+        tvTongSoVe = findViewById(R.id.tvTongSoVe);
+        tvDaBan = findViewById(R.id.tvDaBan);
+        tvConLai = findViewById(R.id.tvConLai);
+        tvTyLeBan = findViewById(R.id.tvTyLeBan);
 
         danhSachSuKien = new ArrayList<>();
         danhSachLoaiVe = new ArrayList<>();
@@ -324,6 +335,7 @@ public class QuanLyVeActivity extends AppCompatActivity {
         }
 
         adapterLoaiVe.notifyDataSetChanged();
+        capNhatThongKe();
     }
 
     private void xacNhanXoaLoaiVe(LoaiVe loaiVe) {
@@ -369,5 +381,49 @@ public class QuanLyVeActivity extends AppCompatActivity {
                             .show();
                 })
                 .show();
+    }
+
+    // Cập nhật thống kê bán vé theo sự kiện
+    private void capNhatThongKe() {
+
+        int suKienId = spnSuKien.getSelectedItemPosition() + 1;
+
+        int tongSoVe = 0;
+        int soVeDaBan = 0;
+
+        for (LoaiVe ve : danhSachLoaiVe) {
+
+            if (ve.getSuKienId() == suKienId) {
+
+                tongSoVe += ve.getSoLuong();
+                soVeDaBan += ve.getDaBan();
+            }
+        }
+
+        int soVeConLai = tongSoVe - soVeDaBan;
+
+        int tyLeBan = 0;
+
+        if (tongSoVe > 0) {
+            tyLeBan = Math.round(
+                    soVeDaBan * 100f / tongSoVe
+            );
+        }
+
+        tvTongSoVe.setText(
+                "Tổng số vé\n" + tongSoVe
+        );
+
+        tvDaBan.setText(
+                "Đã bán\n" + soVeDaBan
+        );
+
+        tvConLai.setText(
+                "Còn lại\n" + soVeConLai
+        );
+
+        tvTyLeBan.setText(
+                "Tỷ lệ bán\n" + tyLeBan + "%"
+        );
     }
 }
