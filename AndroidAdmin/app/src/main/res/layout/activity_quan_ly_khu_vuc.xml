@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F3F5F9">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="QUẢN LÝ KHU VỰC VÀ GHẾ"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#0468D7"
+            android:gravity="center"
+            android:layout_marginTop="20dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Chọn sự kiện"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:layout_marginTop="30dp"/>
+
+        <Spinner
+            android:id="@+id/spnSuKienKhuVuc"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:minHeight="48dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Khu vực"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:layout_marginTop="20dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Spinner
+                android:id="@+id/spnKhuVuc"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_weight="1"/>
+
+            <Button
+                android:id="@+id/btnThemKhuVuc"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="+ Khu"
+                android:textSize="12sp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="5dp">
+
+            <Button
+                android:id="@+id/btnSuaKhuVuc"
+                android:layout_width="0dp"
+                android:layout_height="45dp"
+                android:layout_weight="1"
+                android:text="Sửa khu"/>
+
+            <Button
+                android:id="@+id/btnXoaKhuVuc"
+                android:layout_width="0dp"
+                android:layout_height="45dp"
+                android:layout_weight="1"
+                android:text="Xóa khu"
+                android:layout_marginStart="10dp"/>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="DANH SÁCH HÀNG GHẾ"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:layout_marginTop="30dp"/>
+
+        <Button
+            android:id="@+id/btnThemHang"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="+ THÊM HÀNG GHẾ"
+            android:layout_marginTop="10dp"/>
+
+        <TextView
+            android:id="@+id/tvThongBaoKhuVuc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Chưa có hàng ghế."
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:layout_marginTop="15dp"/>
+
+        <LinearLayout
+            android:id="@+id/layoutDanhSachHang"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="10dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CHÚ THÍCH TRẠNG THÁI GHẾ"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:layout_marginTop="25dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🟢 Còn trống     🟠 Đang giữ\n🔴 Đã bán          ⚫ Đã khóa"
+            android:textSize="14sp"
+            android:textColor="#444444"
+            android:lineSpacingExtra="8dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="25dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -15,6 +15,9 @@
             android:name=".QuanLySuKienActivity"
             android:exported="false" />
         <activity
+            android:name=".QuanLyKhuVucActivity"
+            android:exported="false" />
+        <activity
             android:name=".KiemSoatCongActivity"
             android:exported="false" />
         <activity

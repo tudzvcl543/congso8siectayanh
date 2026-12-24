@@ -65,6 +65,14 @@
             android:layout_marginBottom="15dp"/>
 
         <Button
+            android:id="@+id/btnQuanLyKhuVucGhe"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="Quản lý khu vực và ghế"
+            android:textSize="16sp"
+            android:layout_marginBottom="15dp"/>
+
+        <Button
             android:id="@+id/btnKiemSoatCong"
             android:layout_width="match_parent"
             android:layout_height="65dp"
