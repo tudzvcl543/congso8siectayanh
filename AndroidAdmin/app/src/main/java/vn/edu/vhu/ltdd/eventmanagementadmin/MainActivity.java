@@ -94,9 +94,12 @@ public class MainActivity extends AppCompatActivity {
         });
 
         btnCong.setOnClickListener(v -> {
-            Toast.makeText(this,
-                    "Chức năng kiểm soát cổng",
-                    Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    KiemSoatCongActivity.class
+            );
+
+            startActivity(intent);
         });
 
         btnDangXuat.setOnClickListener(v -> {
