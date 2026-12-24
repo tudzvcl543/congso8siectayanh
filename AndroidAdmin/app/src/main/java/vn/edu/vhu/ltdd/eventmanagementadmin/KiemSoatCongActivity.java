@@ -1,6 +1,7 @@
 package vn.edu.vhu.ltdd.eventmanagementadmin;
 
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -9,22 +10,47 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import android.view.View;
+import android.widget.LinearLayout;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanner;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanning;
+
+import com.google.mlkit.vision.barcode.BarcodeScanner;
+import com.google.mlkit.vision.barcode.BarcodeScannerOptions;
+import com.google.mlkit.vision.barcode.BarcodeScanning;
+import com.google.mlkit.vision.barcode.common.Barcode;
+import com.google.mlkit.vision.common.InputImage;
+
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 
 public class KiemSoatCongActivity extends AppCompatActivity {
 
+    LinearLayout layoutLuaChonQR;
+    Button btnMoCamera;
+
     Spinner spnSuKienCong;
     EditText edtMaVe;
+
     Button btnKiemTraVe;
+    Button btnQuetQR;
+    Button btnChonAnhQR;
+
     TextView tvKetQua, tvChiTiet;
 
     ArrayList<String> danhSachSuKien;
     HashMap<String, VeMau> danhSachVe;
 
-    // Dữ liệu vé mẫu để kiểm tra
+    ActivityResultLauncher<String> chonAnhLauncher;
+
+    // Dữ liệu vé mẫu
     static class VeMau {
         int suKienId;
         boolean daSuDung;
@@ -38,18 +64,58 @@ public class KiemSoatCongActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Đăng ký chức năng chọn ảnh
+        chonAnhLauncher = registerForActivityResult(
+                new ActivityResultContracts.GetContent(),
+                uri -> {
+                    if (uri != null) {
+                        docQRTrongAnh(uri);
+                    }
+                }
+        );
+
         setContentView(R.layout.activity_kiem_soat_cong);
 
         spnSuKienCong = findViewById(R.id.spnSuKienCong);
         edtMaVe = findViewById(R.id.edtMaVe);
+
         btnKiemTraVe = findViewById(R.id.btnKiemTraVe);
+        btnQuetQR = findViewById(R.id.btnQuetQR);
+        btnChonAnhQR = findViewById(R.id.btnChonAnhQR);
+
         tvKetQua = findViewById(R.id.tvKetQua);
         tvChiTiet = findViewById(R.id.tvChiTiet);
+
+        layoutLuaChonQR = findViewById(R.id.layoutLuaChonQR);
+        btnMoCamera = findViewById(R.id.btnMoCamera);
+        btnChonAnhQR = findViewById(R.id.btnChonAnhQR);
 
         khoiTaoDanhSachSuKien();
         khoiTaoDuLieuVeMau();
 
+        // Kiểm tra mã vé thủ công
         btnKiemTraVe.setOnClickListener(v -> kiemTraVe());
+
+        // Quét QR bằng camera
+        // Nhấn Quét mã QR để hiện hoặc ẩn lựa chọn
+        btnQuetQR.setOnClickListener(v -> {
+
+            if (layoutLuaChonQR.getVisibility() == View.GONE) {
+                layoutLuaChonQR.setVisibility(View.VISIBLE);
+            } else {
+                layoutLuaChonQR.setVisibility(View.GONE);
+            }
+
+        });
+
+        // Mở camera
+        btnMoCamera.setOnClickListener(v -> quetMaQR());
+
+        // Chọn ảnh QR từ thư viện
+        btnChonAnhQR.setOnClickListener(v ->
+                chonAnhLauncher.launch("image/*")
+        );
     }
 
     // Danh sách sự kiện mẫu
@@ -79,15 +145,128 @@ public class KiemSoatCongActivity extends AppCompatActivity {
 
         danhSachVe = new HashMap<>();
 
-        // Vé thuộc sự kiện 1
         danhSachVe.put("HC2026-001", new VeMau(1, false));
         danhSachVe.put("HC2026-002", new VeMau(1, true));
 
-        // Vé thuộc sự kiện 2
         danhSachVe.put("DNM2026-001", new VeMau(2, false));
 
-        // Vé thuộc sự kiện 3
         danhSachVe.put("NVL2026-001", new VeMau(3, false));
+    }
+
+    // Quét QR bằng camera
+    private void quetMaQR() {
+
+        GmsBarcodeScannerOptions options =
+                new GmsBarcodeScannerOptions.Builder()
+                        .setBarcodeFormats(Barcode.FORMAT_QR_CODE)
+                        .enableAutoZoom()
+                        .build();
+
+        GmsBarcodeScanner scanner =
+                GmsBarcodeScanning.getClient(this, options);
+
+        scanner.startScan()
+                .addOnSuccessListener(barcode -> {
+
+                    String maVe = barcode.getRawValue();
+
+                    if (maVe == null || maVe.trim().isEmpty()) {
+
+                        Toast.makeText(this,
+                                "Không đọc được mã vé!",
+                                Toast.LENGTH_SHORT).show();
+
+                        return;
+                    }
+
+                    edtMaVe.setText(maVe.trim());
+                    kiemTraVe();
+                })
+                .addOnCanceledListener(() -> {
+
+                    Toast.makeText(this,
+                            "Đã hủy quét mã QR!",
+                            Toast.LENGTH_SHORT).show();
+                })
+                .addOnFailureListener(e -> {
+
+                    Toast.makeText(this,
+                            "Không thể quét QR: " + e.getMessage(),
+                            Toast.LENGTH_LONG).show();
+                });
+    }
+
+    // Chọn ảnh và đọc mã QR
+    private void docQRTrongAnh(Uri uri) {
+
+        BarcodeScannerOptions options =
+                new BarcodeScannerOptions.Builder()
+                        .setBarcodeFormats(Barcode.FORMAT_QR_CODE)
+                        .build();
+
+        BarcodeScanner scanner =
+                BarcodeScanning.getClient(options);
+
+        try {
+
+            InputImage image = InputImage.fromFilePath(this, uri);
+
+            scanner.process(image)
+
+                    .addOnSuccessListener(barcodes -> {
+
+                        if (barcodes == null || barcodes.isEmpty()) {
+
+                            hienThiKetQua(
+                                    "KHÔNG TÌM THẤY QR",
+                                    "Ảnh được chọn không chứa mã QR hợp lệ.",
+                                    Color.RED
+                            );
+
+                            return;
+                        }
+
+                        String maVe = barcodes.get(0).getRawValue();
+
+                        if (maVe == null || maVe.trim().isEmpty()) {
+
+                            hienThiKetQua(
+                                    "KHÔNG ĐỌC ĐƯỢC MÃ",
+                                    "Không thể lấy nội dung từ mã QR.",
+                                    Color.RED
+                            );
+
+                            return;
+                        }
+
+                        // Tự động điền mã vé
+                        edtMaVe.setText(maVe.trim());
+
+                        // Tự động kiểm tra vé
+                        kiemTraVe();
+                    })
+
+                    .addOnFailureListener(e -> {
+
+                        hienThiKetQua(
+                                "LỖI ĐỌC ẢNH",
+                                "Không thể đọc mã QR từ ảnh đã chọn.",
+                                Color.RED
+                        );
+                    })
+
+                    .addOnCompleteListener(task -> scanner.close());
+
+        } catch (IOException e) {
+
+            scanner.close();
+
+            hienThiKetQua(
+                    "LỖI ẢNH",
+                    "Không thể mở ảnh được chọn.",
+                    Color.RED
+            );
+        }
     }
 
     // Kiểm tra vé
@@ -101,7 +280,7 @@ public class KiemSoatCongActivity extends AppCompatActivity {
         if (maVe.isEmpty()) {
 
             Toast.makeText(this,
-                    "Vui lòng nhập mã vé!",
+                    "Vui lòng nhập hoặc chọn mã vé QR!",
                     Toast.LENGTH_SHORT).show();
 
             return;
@@ -123,7 +302,7 @@ public class KiemSoatCongActivity extends AppCompatActivity {
         int suKienDangChon =
                 spnSuKienCong.getSelectedItemPosition() + 1;
 
-        // Kiểm tra vé có thuộc sự kiện đang chọn không
+        // Kiểm tra sự kiện
         if (ve.suKienId != suKienDangChon) {
 
             hienThiKetQua(
@@ -135,7 +314,7 @@ public class KiemSoatCongActivity extends AppCompatActivity {
             return;
         }
 
-        // Kiểm tra vé đã sử dụng chưa
+        // Kiểm tra trạng thái sử dụng
         if (ve.daSuDung) {
 
             hienThiKetQua(
@@ -147,7 +326,7 @@ public class KiemSoatCongActivity extends AppCompatActivity {
             return;
         }
 
-        // Vé hợp lệ: ghi nhận đã sử dụng
+        // Ghi nhận vé đã sử dụng
         ve.daSuDung = true;
 
         hienThiKetQua(

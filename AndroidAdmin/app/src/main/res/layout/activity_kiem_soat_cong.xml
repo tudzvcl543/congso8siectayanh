@@ -71,7 +71,44 @@
             android:text="KIỂM TRA VÉ"
             android:textSize="16sp"
             android:layout_marginTop="20dp"
-            android:layout_marginBottom="30dp"/>
+            android:layout_marginBottom="3dp"/>
+
+        <!-- Nút chính -->
+        <Button
+            android:id="@+id/btnQuetQR"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="QUÉT MÃ QR"
+            android:textSize="16sp"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="10dp"/>
+
+        <!-- Khu vực chọn cách quét, ban đầu được ẩn -->
+        <LinearLayout
+            android:id="@+id/layoutLuaChonQR"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end"
+            android:visibility="gone"
+            android:layout_marginBottom="15dp">
+
+            <Button
+                android:id="@+id/btnMoCamera"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Mở camera"
+                android:textSize="13sp"/>
+
+            <Button
+                android:id="@+id/btnChonAnhQR"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Ảnh QR"
+                android:textSize="13sp"
+                android:layout_marginStart="8dp"/>
+
+        </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
