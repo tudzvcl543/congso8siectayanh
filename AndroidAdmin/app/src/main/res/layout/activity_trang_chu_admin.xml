@@ -38,15 +38,39 @@
             android:textStyle="bold"
             android:layout_marginTop="45dp"/>
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="BẢNG ĐIỀU KHIỂN"
-            android:textColor="#666666"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
             android:layout_marginTop="25dp"
-            android:layout_marginBottom="15dp"/>
+            android:layout_marginBottom="15dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="BẢNG ĐIỀU KHIỂN"
+                android:textColor="#666666"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+            <Button
+                android:id="@+id/btnDangXuat"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Đăng xuất"
+                android:textSize="16sp"
+                android:textColor="#888888"
+                android:textAllCaps="false"
+                android:textStyle="normal"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:elevation="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"/>
+
+        </LinearLayout>
 
         <Button
             android:id="@+id/btnQuanLySuKien"
@@ -73,19 +97,20 @@
             android:layout_marginBottom="15dp"/>
 
         <Button
+            android:id="@+id/btnQuanLyMaGiamGia"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="Quản lý mã giảm giá"
+            android:textSize="16sp"
+            android:layout_marginBottom="15dp"/>
+
+        <Button
             android:id="@+id/btnKiemSoatCong"
             android:layout_width="match_parent"
             android:layout_height="65dp"
             android:text="Kiểm soát cổng"
             android:textSize="16sp"
-            android:layout_marginBottom="25dp"/>
-
-        <Button
-            android:id="@+id/btnDangXuat"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="Đăng xuất"
-            android:textSize="16sp"/>
+            android:layout_marginBottom="15dp"/>
 
     </LinearLayout>
 

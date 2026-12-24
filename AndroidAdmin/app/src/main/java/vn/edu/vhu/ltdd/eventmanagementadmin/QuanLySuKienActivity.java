@@ -5,12 +5,17 @@ import android.app.AlertDialog;
 import android.net.Uri;
 import android.view.Gravity;
 import android.widget.*;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
+import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class QuanLySuKienActivity extends AppCompatActivity {
 
@@ -86,24 +91,196 @@ public class QuanLySuKienActivity extends AppCompatActivity {
                 ""
         ));
 
-        // Hiển thị danh sách
-        adapter = new ArrayAdapter<>(
+        // Hiển thị danh sách sự kiện dạng thẻ
+        adapter = new ArrayAdapter<SuKien>(
                 this,
                 android.R.layout.simple_list_item_1,
                 danhSachSuKien
-        );
+        ) {
+            @Override
+            public View getView(
+                    int position,
+                    View convertView,
+                    ViewGroup parent
+            ) {
+
+                SuKien suKien = getItem(position);
+
+                if (suKien == null) {
+                    return new View(QuanLySuKienActivity.this);
+                }
+
+                // Màu nền pastel luân phiên
+                String[] mauNen = {
+                        "#EAF2FF",
+                        "#EAF7F0",
+                        "#FFF4E5",
+                        "#F4EDFA"
+                };
+
+                // Khung sự kiện
+                LinearLayout card = new LinearLayout(
+                        QuanLySuKienActivity.this
+                );
+
+                card.setOrientation(LinearLayout.HORIZONTAL);
+                card.setGravity(Gravity.CENTER_VERTICAL);
+                card.setPadding(dp(12), dp(12), dp(12), dp(12));
+
+                GradientDrawable nenCard = new GradientDrawable();
+                nenCard.setColor(Color.parseColor(
+                        mauNen[position % mauNen.length]
+                ));
+                nenCard.setCornerRadius(dp(14));
+                nenCard.setStroke(
+                        dp(1),
+                        Color.parseColor("#DCE4EF")
+                );
+
+                card.setBackground(nenCard);
+                card.setElevation(dp(2));
+
+                card.setLayoutParams(
+                        new android.widget.AbsListView.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.WRAP_CONTENT
+                        )
+                );
+
+                // Ảnh bìa sự kiện
+                ImageView img = new ImageView(
+                        QuanLySuKienActivity.this
+                );
+
+                img.setScaleType(ImageView.ScaleType.CENTER_CROP);
+
+                String anhBia = suKien.getAnhBia();
+
+                if (anhBia != null && !anhBia.isEmpty()) {
+                    try {
+                        img.setImageURI(Uri.parse(anhBia));
+                    } catch (Exception e) {
+                        img.setImageResource(android.R.drawable.ic_menu_gallery);
+                    }
+                } else {
+                    img.setImageResource(android.R.drawable.ic_menu_gallery);
+                }
+
+                LinearLayout.LayoutParams anhParams =
+                        new LinearLayout.LayoutParams(
+                                dp(90),
+                                dp(105)
+                        );
+
+                anhParams.setMargins(0, 0, dp(12), 0);
+
+                card.addView(img, anhParams);
+
+                // Nội dung sự kiện
+                LinearLayout noiDung = new LinearLayout(
+                        QuanLySuKienActivity.this
+                );
+
+                noiDung.setOrientation(LinearLayout.VERTICAL);
+
+                LinearLayout.LayoutParams noiDungParams =
+                        new LinearLayout.LayoutParams(
+                                0,
+                                ViewGroup.LayoutParams.WRAP_CONTENT,
+                                1
+                        );
+
+                card.addView(noiDung, noiDungParams);
+
+                // Tên sự kiện
+                TextView tvTen = taoDongThongTin(
+                        suKien.getTen(),
+                        17,
+                        "#164B8B"
+                );
+
+                tvTen.setTypeface(null, android.graphics.Typeface.BOLD);
+
+                // Mô tả
+                TextView tvMoTa = taoDongThongTin(
+                        suKien.getMoTa(),
+                        13,
+                        "#555555"
+                );
+
+                // Địa điểm
+                TextView tvDiaDiem = taoDongThongTin(
+                        "Địa điểm: " + suKien.getDiaDiem(),
+                        13,
+                        "#444444"
+                );
+
+                // Thời gian
+                TextView tvThoiGian = taoDongThongTin(
+                        "Thời gian: "
+                                + suKien.getThoiGianBatDau()
+                                + " - "
+                                + suKien.getThoiGianKetThuc(),
+                        12,
+                        "#555555"
+                );
+
+                // Trạng thái
+                String trangThai = suKien.getTrangThai();
+
+                if (trangThai == null) {
+                    trangThai = "CHƯA CẬP NHẬT";
+                }
+
+                int mauTrangThai;
+
+                if (trangThai.contains("ĐANG_MỞ")) {
+                    mauTrangThai = Color.rgb(22, 131, 74);
+                } else if (trangThai.contains("SẮP_DIỄN_RA")) {
+                    mauTrangThai = Color.rgb(4, 104, 215);
+                } else if (trangThai.contains("ĐÃ_HỦY")) {
+                    mauTrangThai = Color.rgb(198, 40, 40);
+                } else {
+                    mauTrangThai = Color.GRAY;
+                }
+
+                TextView tvTrangThai = taoDongThongTin(
+                        "Trạng thái: " + trangThai.replace("_", " "),
+                        12,
+                        "#" + String.format(
+                                Locale.getDefault(),
+                                "%06X",
+                                0xFFFFFF & mauTrangThai
+                        )
+                );
+
+                tvTrangThai.setTypeface(
+                        null,
+                        android.graphics.Typeface.BOLD
+                );
+
+                noiDung.addView(tvTen);
+                noiDung.addView(tvMoTa);
+                noiDung.addView(tvDiaDiem);
+                noiDung.addView(tvThoiGian);
+                noiDung.addView(tvTrangThai);
+
+                return card;
+            }
+        };
 
         lvDanhSachSuKien.setAdapter(adapter);
 
-        // Đường kẻ phân cách
+// Khoảng cách giữa các thẻ
         lvDanhSachSuKien.setDivider(
                 new android.graphics.drawable.ColorDrawable(
-                        android.graphics.Color.LTGRAY));
+                        Color.TRANSPARENT
+                )
+        );
 
-        lvDanhSachSuKien.setDividerHeight(20);
-
-        // Tạo khoảng cách giữa các sự kiện
-        lvDanhSachSuKien.setPadding(0, 10, 0, 10);
+        lvDanhSachSuKien.setDividerHeight(dp(12));
+        lvDanhSachSuKien.setPadding(0, dp(8), 0, dp(8));
+        lvDanhSachSuKien.setClipToPadding(false);
 
         // Thêm sự kiện
         btnThemSuKien.setOnClickListener(v -> themSuKien());
@@ -350,5 +527,30 @@ public class QuanLySuKienActivity extends AppCompatActivity {
                 })
                 .setNegativeButton("Hủy", null)
                 .show();
+    }
+    // Tạo TextView dùng trong thẻ sự kiện
+    private TextView taoDongThongTin(
+            String noiDung,
+            int kichThuoc,
+            String mauSac
+    ) {
+
+        TextView textView = new TextView(this);
+
+        textView.setText(noiDung);
+        textView.setTextSize(kichThuoc);
+        textView.setTextColor(Color.parseColor(mauSac));
+        textView.setPadding(0, dp(3), 0, dp(3));
+
+        return textView;
+    }
+
+    // Chuyển dp sang pixel
+    private int dp(int giaTri) {
+
+        return Math.round(
+                giaTri * getResources()
+                        .getDisplayMetrics().density
+        );
     }
 }

@@ -75,6 +75,7 @@ public class MainActivity extends AppCompatActivity {
         Button btnSuKien = findViewById(R.id.btnQuanLySuKien);
         Button btnVe = findViewById(R.id.btnQuanLyVe);
         Button btnKhuVuc = findViewById(R.id.btnQuanLyKhuVucGhe);
+        Button btnMaGiamGia = findViewById(R.id.btnQuanLyMaGiamGia);
         Button btnCong = findViewById(R.id.btnKiemSoatCong);
         Button btnDangXuat = findViewById(R.id.btnDangXuat);
 
@@ -100,6 +101,14 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(
                     MainActivity.this,
                     QuanLyKhuVucActivity.class
+            );
+            startActivity(intent);
+        });
+
+        btnMaGiamGia.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    QuanLyMaGiamGiaActivity.class
             );
             startActivity(intent);
         });

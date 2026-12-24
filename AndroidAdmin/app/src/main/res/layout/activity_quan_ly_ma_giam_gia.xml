@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#F3F5F9">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="QUẢN LÝ MÃ GIẢM GIÁ"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:textColor="#0468D7"
+        android:gravity="center"
+        android:padding="16dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Chọn sự kiện:"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#222222"/>
+
+    <Spinner
+        android:id="@+id/spnSuKienGiamGia"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:background="#FFFFFF"
+        android:padding="10dp"/>
+
+    <Button
+        android:id="@+id/btnThemMaGiamGia"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="+ Thêm mã giảm giá"
+        android:textSize="16sp"
+        android:layout_marginTop="15dp"
+        android:backgroundTint="#0468D7"
+        android:textColor="#FFFFFF"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="DANH SÁCH MÃ GIẢM GIÁ"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:textColor="#222222"
+        android:paddingTop="22dp"
+        android:paddingBottom="10dp"/>
+
+    <ListView
+        android:id="@+id/lvDanhSachMaGiamGia"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#CCCCCC"
+        android:dividerHeight="2dp"/>
+
+</LinearLayout>
