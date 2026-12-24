@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#F3F5F9">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="QUẢN LÝ VÉ MỜI"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#0468D7"
+        android:gravity="center"
+        android:padding="16dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Chọn sự kiện:"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#222222"/>
+
+    <Spinner
+        android:id="@+id/spnSuKienVeMoi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:background="#FFFFFF"
+        android:padding="10dp"/>
+
+    <!-- Thống kê vé mời -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="12dp">
+
+        <TextView
+            android:id="@+id/tvTongVeMoi"
+            android:layout_width="0dp"
+            android:layout_height="65dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Tổng vé mời\n0"
+            android:textStyle="bold"
+            android:textColor="#0468D7"
+            android:background="#EAF2FF"/>
+
+        <TextView
+            android:id="@+id/tvChuaSuDung"
+            android:layout_width="0dp"
+            android:layout_height="65dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Chưa sử dụng\n0"
+            android:textStyle="bold"
+            android:textColor="#16834A"
+            android:background="#EAF7F0"
+            android:layout_marginStart="8dp"/>
+
+        <TextView
+            android:id="@+id/tvDaSuDung"
+            android:layout_width="0dp"
+            android:layout_height="65dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Đã sử dụng\n0"
+            android:textStyle="bold"
+            android:textColor="#D17A00"
+            android:background="#FFF4E5"
+            android:layout_marginStart="8dp"/>
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnThemVeMoi"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="+ Tạo vé mời"
+        android:textSize="16sp"
+        android:layout_marginTop="15dp"
+        android:backgroundTint="#0468D7"
+        android:textColor="#FFFFFF"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="DANH SÁCH VÉ MỜI"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:textColor="#222222"
+        android:paddingTop="20dp"
+        android:paddingBottom="10dp"/>
+
+    <ListView
+        android:id="@+id/lvDanhSachVeMoi"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="12dp"/>
+
+</LinearLayout>
