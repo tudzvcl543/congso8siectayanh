@@ -1,0 +1,21 @@
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Cổng 08 • Vé sự kiện</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f7;color:#172938;font:16px/1.5 system-ui}header{background:#112d3d;color:white;padding:22px 6%;display:flex;justify-content:space-between}a{color:#8de5cb}main{max-width:1100px;margin:auto;padding:24px}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:20px}section{background:white;padding:24px;border:1px solid #dbe4ea;border-radius:18px;min-width:0}h1{font-size:clamp(24px,4vw,38px);letter-spacing:-1px;margin:10px 0 22px}h2{margin:0 0 14px}input,button,select{max-width:100%;border-radius:9px;padding:12px;font:inherit;margin:4px 0;border:1px solid #c6d4de}button{cursor:pointer;background:#116759;border:none;color:white;font-weight:600}button.alt{background:#e4edf3;color:#15384b}input,select{width:100%}small,label{color:#476279}output{display:block;font-weight:bold;color:#06735b;padding:9px 0;overflow-wrap:anywhere}hr{border:0;border-top:1px dashed #ccd8df;margin:18px 0}aside{padding:14px;background:#eff9f5;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}img{max-width:100%;display:block;margin:auto}code{overflow-wrap:anywhere}summary{cursor:pointer}button:disabled{opacity:.5}
+</style>
+<header><strong>CỔNG 08　 /　 INT4211</strong><a href=/docs target=_blank>Swagger ↗</a></header>
+<main><h1>Phòng vé & kiểm soát cổng</h1><article>
+<section><h2>01　Quản lý sự kiện</h2>
+<form id=g><input type=password placeholder="Mật khẩu gate" required><button>Đăng nhập quản lý</button></form>
+<div id=admin hidden>
+<form id=create><label>Tên sự kiện<input id=ename required maxlength=100 value="Đêm nhạc Văn Hiến"></label>
+<label>Sức chứa<input id=cap type=number min=1 required value=100></label><label>Giá vé (đồng)<input id=price type=number min=0 required value=50000></label><button>Tạo sự kiện</button></form>
+<hr><select id=eventList></select><button class=alt id=refresh>Cập nhật số liệu</button>
+<aside id=stats></aside>
+<h2>Soát vé</h2><input id=token placeholder="Dán mã vé hoặc chọn ảnh QR"><input id=file type=file accept="image/*" capture=environment>
+<button id=scan>Quét online</button>
+<details><summary>Soát khi mất mạng</summary><button id=load>Tải trước</button> <button id=off>Quét offline</button> <button id=sync>Đồng bộ</button><p id=pending></p></details>
+</div><output id=go></output></section>
+<section><h2>02　Khách mua vé</h2><form id=c><input type=password placeholder="Mật khẩu customer" required><button>Đăng nhập khách</button></form>
+<div id=client hidden><button class=alt id=reload>Tải lại sự kiện</button><div id=events></div><hr><h2>Vé của tôi</h2><div id=tickets></div></div><output id=co></output></section>
+</article></main><script src=/assets/qr.js></script><script src=/assets/scan.js></script><script src=/assets/app.js></script></html>

@@ -1,0 +1,15 @@
+CREATE SCHEMA IF NOT EXISTS cong08;
+SET search_path TO cong08;
+CREATE TABLE IF NOT EXISTS roles(code text PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS accounts(id serial PRIMARY KEY,username text UNIQUE NOT NULL,role text NOT NULL REFERENCES roles);
+CREATE TABLE IF NOT EXISTS events(id serial PRIMARY KEY,name text NOT NULL,capacity int NOT NULL CHECK(capacity>0),price_vnd int NOT NULL CHECK(price_vnd>=0),manager int NOT NULL REFERENCES accounts);
+CREATE TABLE IF NOT EXISTS ticket_types(id int PRIMARY KEY,name text NOT NULL);
+CREATE TABLE IF NOT EXISTS orders(id serial PRIMARY KEY,customer int NOT NULL REFERENCES accounts,event_id int NOT NULL REFERENCES events,total_vnd int NOT NULL,created_at timestamptz DEFAULT now());
+CREATE TABLE IF NOT EXISTS tickets(id serial PRIMARY KEY,order_id int UNIQUE NOT NULL REFERENCES orders,type_id int NOT NULL REFERENCES ticket_types,qr_token text UNIQUE NOT NULL);
+CREATE TABLE IF NOT EXISTS checkins(ticket_id int PRIMARY KEY REFERENCES tickets,staff int NOT NULL REFERENCES accounts,checked_at timestamptz DEFAULT now());
+CREATE TABLE IF NOT EXISTS receipts(scan_id text PRIMARY KEY,ticket_id int UNIQUE NOT NULL REFERENCES checkins);
+INSERT INTO roles VALUES ('gate'),('customer') ON CONFLICT DO NOTHING;
+INSERT INTO accounts(username,role) VALUES ('gate','gate'),('customer','customer') ON CONFLICT DO NOTHING;
+INSERT INTO ticket_types VALUES(1,'Vé thường') ON CONFLICT DO NOTHING;
+INSERT INTO events(name,capacity,price_vnd,manager) SELECT 'Đêm nhạc Cổng 08',100,50000,id FROM accounts WHERE username='gate' AND NOT EXISTS(SELECT FROM events);
+CREATE OR REPLACE VIEW inventory AS SELECT t.id,o.customer,o.event_id,t.qr_token,(c.ticket_id IS NOT NULL)::int AS used FROM tickets t JOIN orders o ON o.id=t.order_id LEFT JOIN checkins c ON c.ticket_id=t.id;

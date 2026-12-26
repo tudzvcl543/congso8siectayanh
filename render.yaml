@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: cong08-node
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci --ignore-scripts
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.24.0
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: GATE_PASSWORD
+        sync: false
+      - key: CUSTOMER_PASSWORD
+        sync: false
