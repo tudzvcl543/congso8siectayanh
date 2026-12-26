@@ -4,9 +4,9 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-import android.util.Patterns;
+
 import android.content.Intent;
-import java.util.regex.Pattern;
+
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -34,7 +34,7 @@ public class MainActivity extends AppCompatActivity {
         btnDangNhap.setOnClickListener(v -> {
 
             String taiKhoan = edtTaiKhoan.getText().toString().trim();
-            String matKhau = edtMatKhau.getText().toString().trim();
+            String matKhau = edtMatKhau.getText().toString();
 
             // Kiểm tra tài khoản và mật khẩu có bị trống không
             if (taiKhoan.isEmpty() || matKhau.isEmpty()) {
@@ -46,24 +46,26 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
-            // Kiểm tra số điện thoại có đúng 10 số không
-            boolean laSoDienThoai = taiKhoan.matches("[0-9]{10}");
-
-            // Kiểm tra email có đúng cú pháp và thuộc Gmail không
-            boolean laEmail = Patterns.EMAIL_ADDRESS
-                    .matcher(taiKhoan).matches()
-                    && taiKhoan.toLowerCase().endsWith("@gmail.com");
-
-            if (laSoDienThoai || laEmail) {
-
-                hienThiTrangChu();
-
-            } else {
-
-                Toast.makeText(this,
-                        "Số điện thoại phải có 10 số hoặc email phải đúng định dạng @gmail.com!",
-                        Toast.LENGTH_LONG).show();
-            }
+            String url=((EditText)findViewById(R.id.serverUrl)).getText().toString();
+            btnDangNhap.setEnabled(false);
+            GateApi.worker.execute(()->{
+                try{
+                    GateApi session=GateApi.login(url,taiKhoan,matKhau);
+                    runOnUiThread(()->{
+                        if(isFinishing()||isDestroyed()) return;
+                        GateApi.current=session;
+                        edtMatKhau.setText("");
+                        btnDangNhap.setEnabled(true);
+                        if(session.user.equals("gate")) startActivity(new Intent(this,KiemSoatCongActivity.class));
+                        else startActivity(new Intent(this,LiveEvents.class));
+                    });
+                }catch(Exception err){
+                    runOnUiThread(()->{
+                        btnDangNhap.setEnabled(true);
+                        Toast.makeText(this,"Đăng nhập thất bại • "+err.getMessage(),Toast.LENGTH_LONG).show();
+                    });
+                }
+            });
         });
     }
 
@@ -143,6 +145,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         btnDangXuat.setOnClickListener(v -> {
+            GateApi.current=null;
             hienThiDangNhap();
         });
     }

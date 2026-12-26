@@ -1,0 +1,36 @@
+CỔNG 08 • INT4211 • ĐỀ 24 • BẢN CHẠY THỬ TRÊN MÁY
+Windows x64, Android Studio, máy ảo Pixel x86_64 hoặc arm64. Dùng dữ liệu thử.
+
+TRƯỚC KHI LÊN TRÌNH BÀY
+1. Tắt server cũ bằng Ctrl+C. Giải nén tất cả vào C:\DemoTu. Mở CHAY_DEMO.cmd.
+   Đợi Express ready, giữ cửa sổ mở. Gõ http://127.0.0.1:8000/health trên máy tính.
+   Phải thấy CONG08-11-LIVE. Swagger ở http://127.0.0.1:8000/docs.
+2. Mở một máy ảo trong Android Studio. Chạy CAI_APP.cmd hoặc kéo từng APK vào máy ảo.
+   Trong Chrome của Pixel kiểm tra http://10.0.2.2:8000/health. Không dùng 127.0.0.1 trên Pixel.
+   Nếu Android báo khác chữ ký, dùng máy ảo mới, không xóa lịch sử quét của nhóm.
+3. Mật khẩu nằm bên cạnh admin, gate và customer trong cửa sổ đen, đổi mỗi lần chạy.
+   Không chiếu mật khẩu lên màn hình lớp. Có thể luân phiên hai app trên cùng Pixel.
+
+KỊCH BẢN 4 PHÚT
+00:00 Tú giới thiệu đề 24. Backend Node.js + Express, JWT, quyền quản trị, nhân viên và khách.
+   Dữ liệu chạy PGlite cục bộ theo 11 bảng của Nga. Chưa triển khai Internet.
+00:30 Trong Admin 11 nhập admin, tạo sự kiện mới tên Demo lớp, địa điểm VHU, 3 vé x 50.000 đ.
+   Nhớ số # của sự kiện. Xem chi tiết và báo cáo ban đầu. Sự kiện demo kéo dài 24 tiếng.
+01:10 Mở Khách, nhập mật khẩu customer. Chọn đúng sự kiện mới, loại vé, xác nhận.
+   Nhấn Sao chép mã vé. Một vé đã bán, doanh thu sự kiện 50.000 đ. Thanh toán mô phỏng.
+01:55 Quay lại Admin 11, mở Kiểm soát cổng. Chọn đúng #, tải vé SAU khi đặt.
+   Bật Quét ngoại tuyến. Nếu cần chứng minh, bật chế độ máy bay sau khi tải, giữ app mở.
+   Dán mã giữ đúng chữ hoa thường, bấm Kiểm tra vé. Quét lại mã đó để thấy bị từ chối.
+02:40 Bật lại mạng, bấm Đồng bộ lịch sử, xem lịch sử. Chỉ lượt hợp lệ offline được gửi.
+   Lượt từ chối ở máy lưu riêng. Nếu báo CAN_KIEM_TRA hãy xem kết quả máy chủ.
+   Bỏ chọn ngoại tuyến, quét lại cùng mã. Máy chủ trả DA_DUNG.
+03:20 Trở về Báo cáo bán vé, cập nhật. Dòng Demo lớp phải hiện bán 1, vào 1, 50.000 đ.
+   Trong Khách mở Vé của tôi và làm mới, vé phải hiện Đã sử dụng.
+03:50 Đăng nhập gate để minh họa nhân viên chỉ có màn soát vé. Trình bày bảng ve, quet_ve,
+   ma_lan_quet UUID chống gửi lặp. Hai máy mất mạng vẫn có thể cùng nhận một QR, server đối soát sau.
+
+DỰ PHÒNG
+Nếu không dùng camera được, dán mã hoặc dùng Ảnh QR và nhấn Kiểm tra vé.
+Hai ảnh QR đi kèm dành cho sự kiện #10 trên bộ dữ liệu mới. Mỗi mã chỉ vào được một lần.
+Nếu app không mở, dùng http://127.0.0.1:8000/ trên PC để minh họa API bằng web.
+Web dự phòng không thay thế hai ứng dụng khi chấm. Không khởi động lại server giữa buổi.

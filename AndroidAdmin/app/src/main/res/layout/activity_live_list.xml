@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="#F2F6FA" android:padding="18dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:id="@+id/liveTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#113653" android:textSize="24sp" android:textStyle="bold" android:paddingTop="22dp"/>
+    <TextView android:id="@+id/liveSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:paddingVertical="12dp" android:textColor="#006857"/>
+    <Button android:id="@+id/liveAction" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tạo sự kiện"/>
+    <Button android:id="@+id/liveReport" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Báo cáo bán vé"/>
+    <Button android:id="@+id/liveGate" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Kiểm soát cổng"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/liveItems" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+</LinearLayout>

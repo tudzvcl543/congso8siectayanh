@@ -1,6 +1,7 @@
 package vn.edu.vhu.ltdd.eventmanagementadmin;
 
 import android.content.ContentValues;
+import org.json.*;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -22,7 +23,7 @@ public class CSDLSoatVe extends SQLiteOpenHelper {
     private static final String BANG_LICH_SU = "lich_su_quet";
 
     public CSDLSoatVe(Context context) {
-        super(context, TEN_DATABASE, null, PHIEN_BAN);
+        super(context, databaseName(), null, PHIEN_BAN);
     }
 
     @Override
@@ -49,25 +50,62 @@ public class CSDLSoatVe extends SQLiteOpenHelper {
                         ")"
         );
 
-        // Dữ liệu mẫu để kiểm thử ngoại tuyến
-        themVeMau(db, "HC2026-001", 1, false);
-        themVeMau(db, "HC2026-002", 1, true);
-        themVeMau(db, "DNM2026-001", 2, false);
-        themVeMau(db, "NVL2026-001", 3, false);
     }
 
-    private void themVeMau(
-            SQLiteDatabase db,
-            String maVe,
-            int suKienId,
-            boolean daSuDung
-    ) {
-        ContentValues values = new ContentValues();
-        values.put("ma_ve", maVe);
-        values.put("su_kien_id", suKienId);
-        values.put("da_su_dung", daSuDung ? 1 : 0);
+    private static String databaseName(){
+        GateApi api=GateApi.current;
+        if(api==null) return "signed-out.db";
+        return "nga11-"+api.user+"-"+UUID.nameUUIDFromBytes(api.base.getBytes(java.nio.charset.StandardCharsets.UTF_8))+".db";
+    }
 
-        db.insert(BANG_VE, null, values);
+    void replaceTickets(int event, JSONArray rows) throws JSONException {
+        SQLiteDatabase db=getWritableDatabase();
+        db.beginTransaction();
+        try{
+            db.delete(BANG_VE,"su_kien_id=?",new String[]{String.valueOf(event)});
+            for(int i=0;i<rows.length();i++){
+                JSONObject t=rows.getJSONObject(i);
+                if(t.getInt("event_id")!=event) throw new JSONException("Sai sự kiện");
+                db.execSQL("INSERT OR REPLACE INTO ve_ngoai_tuyen VALUES(?,?,?)",
+                    new Object[]{t.getString("qr_token"),event,t.getInt("used")});
+            }
+            db.setTransactionSuccessful();
+        } finally {db.endTransaction();}
+    }
+
+    void online(int event,String qr,String result){
+        SQLiteDatabase db=getWritableDatabase();
+        db.beginTransaction();
+        try{
+            if(result.equals("HOP_LE")||result.equals("DA_DUNG"))
+                db.execSQL("UPDATE ve_ngoai_tuyen SET da_su_dung=1 WHERE ma_ve=?",new Object[]{qr});
+            db.execSQL("INSERT INTO lich_su_quet VALUES(?,?,?,?,?,?)",
+                new Object[]{UUID.randomUUID().toString(),qr,event,result,System.currentTimeMillis(),"ONLINE"});
+            db.setTransactionSuccessful();
+        } finally {db.endTransaction();}
+    }
+
+    void sync(GateApi api) throws Exception {
+        SQLiteDatabase db=getWritableDatabase();
+        JSONArray batch=new JSONArray();
+        try(Cursor c=db.rawQuery("SELECT ma_lan_quet,ma_ve,su_kien_id,thoi_gian_quet FROM lich_su_quet WHERE trang_thai_dong_bo='CHO_DONG_BO' ORDER BY rowid LIMIT 500",null)){
+            while(c.moveToNext()) batch.put(new JSONObject().put("ma_lan_quet",c.getString(0))
+                .put("ma_ve",c.getString(1)).put("su_kien_id",c.getInt(2)).put("thoi_gian_quet",c.getLong(3)).put("cong","CONG-1"));
+        }
+        if(batch.length()==0)return;
+        JSONArray results=api.call("/soat-ve/dong-bo",new JSONObject().put("scans",batch)).getJSONArray("results");
+        db.beginTransaction();
+        try{
+            if(results.length()!=batch.length())throw new JSONException("Thiếu kết quả");
+            for(int i=0;i<results.length();i++){
+                JSONObject row=results.getJSONObject(i);
+                String uuid=row.getString("scan_id"),result=row.getString("result");
+                if(!batch.getJSONObject(i).getString("ma_lan_quet").equals(uuid))throw new JSONException("Sai mã lượt quét");
+                db.execSQL("UPDATE lich_su_quet SET trang_thai_dong_bo=? WHERE ma_lan_quet=?",
+                    new Object[]{result.equals("HOP_LE")?"DA_DONG_BO":"CAN_KIEM_TRA: "+result,uuid});
+            }
+            db.setTransactionSuccessful();
+        } finally {db.endTransaction();}
     }
 
     @Override
@@ -188,9 +226,9 @@ public class CSDLSoatVe extends SQLiteOpenHelper {
             lichSu.put("su_kien_id", suKienDangChon);
             lichSu.put("ket_qua", trangThai);
             lichSu.put("thoi_gian_quet", System.currentTimeMillis());
-            lichSu.put("trang_thai_dong_bo", "CHO_DONG_BO");
+            lichSu.put("trang_thai_dong_bo", ketQua.hopLe ? "CHO_DONG_BO" : "TU_CHOI_TAI_MAY");
 
-            db.insert(BANG_LICH_SU, null, lichSu);
+            db.insertOrThrow(BANG_LICH_SU, null, lichSu);
 
             db.setTransactionSuccessful();
 

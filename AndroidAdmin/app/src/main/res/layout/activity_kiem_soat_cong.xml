@@ -28,7 +28,7 @@
             android:textSize="14sp"
             android:gravity="center"
             android:layout_marginTop="8dp"
-            android:layout_marginBottom="35dp"/>
+            android:layout_marginBottom="8dp"/>
 
         <TextView
             android:layout_width="match_parent"
@@ -46,6 +46,10 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="25dp"/>
 
+        <Button android:id="@+id/downloadTickets" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tải vé trước khi mất mạng"/>
+        <CheckBox android:id="@+id/offlineMode" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Quét ngoại tuyến (SQLite)"/>
+        <Button android:id="@+id/uploadScans" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Đồng bộ lịch sử"/>
+        <TextView android:id="@+id/gateStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:textColor="#144560"/>
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -60,7 +64,7 @@
             android:layout_height="55dp"
             android:hint="Nhập mã vé cần kiểm tra"
             android:singleLine="true"
-            android:inputType="textCapCharacters"
+            android:inputType="textNoSuggestions"
             android:padding="12dp"
             android:layout_marginTop="8dp"/>
 

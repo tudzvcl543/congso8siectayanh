@@ -1,3 +1,4 @@
+import 'demo.dart' as online;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -6,7 +7,9 @@ import 'screens/admin/admin_dashboard_screen.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/user/user_home_screen.dart';
 
-void main() {
+void main() => online.main();
+
+void offlinePreview() {
   runApp(
     ChangeNotifierProvider(
       create: (_) => AppProvider(),
