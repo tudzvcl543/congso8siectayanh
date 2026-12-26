@@ -1,5 +1,6 @@
 package vn.edu.vhu.ltdd.eventmanagementadmin;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -9,7 +10,6 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import android.view.View;
 import android.widget.LinearLayout;
 
@@ -29,12 +29,13 @@ import com.google.mlkit.vision.common.InputImage;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
 
 public class KiemSoatCongActivity extends AppCompatActivity {
 
     LinearLayout layoutLuaChonQR;
     Button btnMoCamera;
+
+    Button btnLichSuQuet;
 
     Spinner spnSuKienCong;
     EditText edtMaVe;
@@ -46,26 +47,15 @@ public class KiemSoatCongActivity extends AppCompatActivity {
     TextView tvKetQua, tvChiTiet;
 
     ArrayList<String> danhSachSuKien;
-    HashMap<String, VeMau> danhSachVe;
 
     ActivityResultLauncher<String> chonAnhLauncher;
 
-    // Dữ liệu vé mẫu
-    static class VeMau {
-        int suKienId;
-        boolean daSuDung;
-
-        VeMau(int suKienId, boolean daSuDung) {
-            this.suKienId = suKienId;
-            this.daSuDung = daSuDung;
-        }
-    }
+    CSDLSoatVe csdlSoatVe;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Đăng ký chức năng chọn ảnh
         chonAnhLauncher = registerForActivityResult(
                 new ActivityResultContracts.GetContent(),
                 uri -> {
@@ -83,42 +73,43 @@ public class KiemSoatCongActivity extends AppCompatActivity {
         btnKiemTraVe = findViewById(R.id.btnKiemTraVe);
         btnQuetQR = findViewById(R.id.btnQuetQR);
         btnChonAnhQR = findViewById(R.id.btnChonAnhQR);
+        btnLichSuQuet = findViewById(R.id.btnLichSuQuet);
 
         tvKetQua = findViewById(R.id.tvKetQua);
         tvChiTiet = findViewById(R.id.tvChiTiet);
 
         layoutLuaChonQR = findViewById(R.id.layoutLuaChonQR);
         btnMoCamera = findViewById(R.id.btnMoCamera);
-        btnChonAnhQR = findViewById(R.id.btnChonAnhQR);
+
+        csdlSoatVe = new CSDLSoatVe(this);
 
         khoiTaoDanhSachSuKien();
-        khoiTaoDuLieuVeMau();
 
-        // Kiểm tra mã vé thủ công
         btnKiemTraVe.setOnClickListener(v -> kiemTraVe());
 
-        // Quét QR bằng camera
-        // Nhấn Quét mã QR để hiện hoặc ẩn lựa chọn
         btnQuetQR.setOnClickListener(v -> {
-
             if (layoutLuaChonQR.getVisibility() == View.GONE) {
                 layoutLuaChonQR.setVisibility(View.VISIBLE);
             } else {
                 layoutLuaChonQR.setVisibility(View.GONE);
             }
-
         });
 
-        // Mở camera
         btnMoCamera.setOnClickListener(v -> quetMaQR());
 
-        // Chọn ảnh QR từ thư viện
         btnChonAnhQR.setOnClickListener(v ->
                 chonAnhLauncher.launch("image/*")
         );
+
+        btnLichSuQuet.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    KiemSoatCongActivity.this,
+                    LichSuQuetActivity.class
+            );
+            startActivity(intent);
+        });
     }
 
-    // Danh sách sự kiện mẫu
     private void khoiTaoDanhSachSuKien() {
 
         danhSachSuKien = new ArrayList<>();
@@ -138,19 +129,6 @@ public class KiemSoatCongActivity extends AppCompatActivity {
         );
 
         spnSuKienCong.setAdapter(adapter);
-    }
-
-    // Khởi tạo vé mẫu
-    private void khoiTaoDuLieuVeMau() {
-
-        danhSachVe = new HashMap<>();
-
-        danhSachVe.put("HC2026-001", new VeMau(1, false));
-        danhSachVe.put("HC2026-002", new VeMau(1, true));
-
-        danhSachVe.put("DNM2026-001", new VeMau(2, false));
-
-        danhSachVe.put("NVL2026-001", new VeMau(3, false));
     }
 
     // Quét QR bằng camera
@@ -212,7 +190,6 @@ public class KiemSoatCongActivity extends AppCompatActivity {
             InputImage image = InputImage.fromFilePath(this, uri);
 
             scanner.process(image)
-
                     .addOnSuccessListener(barcodes -> {
 
                         if (barcodes == null || barcodes.isEmpty()) {
@@ -239,13 +216,9 @@ public class KiemSoatCongActivity extends AppCompatActivity {
                             return;
                         }
 
-                        // Tự động điền mã vé
                         edtMaVe.setText(maVe.trim());
-
-                        // Tự động kiểm tra vé
                         kiemTraVe();
                     })
-
                     .addOnFailureListener(e -> {
 
                         hienThiKetQua(
@@ -254,7 +227,6 @@ public class KiemSoatCongActivity extends AppCompatActivity {
                                 Color.RED
                         );
                     })
-
                     .addOnCompleteListener(task -> scanner.close());
 
         } catch (IOException e) {
@@ -269,7 +241,7 @@ public class KiemSoatCongActivity extends AppCompatActivity {
         }
     }
 
-    // Kiểm tra vé
+    // Kiểm tra vé bằng dữ liệu SQLite trên thiết bị
     private void kiemTraVe() {
 
         String maVe = edtMaVe.getText()
@@ -286,57 +258,46 @@ public class KiemSoatCongActivity extends AppCompatActivity {
             return;
         }
 
-        VeMau ve = danhSachVe.get(maVe);
-
-        if (ve == null) {
-
-            hienThiKetQua(
-                    "KHÔNG TÌM THẤY VÉ",
-                    "Mã vé không tồn tại trong dữ liệu kiểm tra.",
-                    Color.RED
-            );
-
-            return;
-        }
-
         int suKienDangChon =
                 spnSuKienCong.getSelectedItemPosition() + 1;
 
-        // Kiểm tra sự kiện
-        if (ve.suKienId != suKienDangChon) {
+        CSDLSoatVe.KetQuaSoatVe ketQua =
+                csdlSoatVe.kiemTraVaGhiNhan(
+                        maVe,
+                        suKienDangChon
+                );
 
-            hienThiKetQua(
-                    "SAI SỰ KIỆN",
-                    "Vé không thuộc sự kiện đang được kiểm soát.",
-                    Color.RED
-            );
+        int mauSac;
 
-            return;
+        switch (ketQua.ketQua) {
+
+            case "HỢP LỆ":
+                mauSac = Color.rgb(0, 150, 80);
+                break;
+
+            case "ĐÃ SỬ DỤNG":
+                mauSac = Color.rgb(230, 140, 0);
+                break;
+
+            default:
+                mauSac = Color.RED;
+                break;
         }
-
-        // Kiểm tra trạng thái sử dụng
-        if (ve.daSuDung) {
-
-            hienThiKetQua(
-                    "ĐÃ SỬ DỤNG",
-                    "Vé này đã được sử dụng trước đó.",
-                    Color.rgb(230, 140, 0)
-            );
-
-            return;
-        }
-
-        // Ghi nhận vé đã sử dụng
-        ve.daSuDung = true;
 
         hienThiKetQua(
-                "HỢP LỆ",
-                "Vé hợp lệ. Đã ghi nhận lượt vào cổng.",
-                Color.rgb(0, 150, 80)
+                ketQua.ketQua,
+                ketQua.chiTiet,
+                mauSac
         );
+
+        Toast.makeText(
+                this,
+                "Lượt quét chờ đồng bộ: " +
+                        csdlSoatVe.demLuotChoDongBo(),
+                Toast.LENGTH_SHORT
+        ).show();
     }
 
-    // Hiển thị kết quả
     private void hienThiKetQua(
             String ketQua,
             String chiTiet,
@@ -346,5 +307,14 @@ public class KiemSoatCongActivity extends AppCompatActivity {
         tvKetQua.setText(ketQua);
         tvKetQua.setTextColor(mauSac);
         tvChiTiet.setText(chiTiet);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        if (csdlSoatVe != null) {
+            csdlSoatVe.close();
+        }
     }
 }

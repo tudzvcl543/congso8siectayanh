@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F5F7FB"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="LỊCH SỬ QUÉT VÉ"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#263238"
+        android:gravity="center"
+        android:padding="12dp" />
+
+    <TextView
+        android:id="@+id/tvTongChoDongBo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Đang chờ đồng bộ: 0 lượt"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="#E67E22"
+        android:background="#FFF3E0"
+        android:padding="14dp"
+        android:layout_marginBottom="12dp" />
+
+    <ListView
+        android:id="@+id/lvLichSuQuet"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#E0E0E0"
+        android:dividerHeight="8dp"
+        android:paddingBottom="8dp"
+        android:clipToPadding="false" />
+
+</LinearLayout>

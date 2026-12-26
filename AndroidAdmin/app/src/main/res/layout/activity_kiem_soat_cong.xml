@@ -149,6 +149,15 @@
 
         </LinearLayout>
 
+        <Button
+            android:id="@+id/btnLichSuQuet"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="XEM LỊCH SỬ QUÉT"
+            android:textSize="16sp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="10dp"/>
+
     </LinearLayout>
 
 </ScrollView>

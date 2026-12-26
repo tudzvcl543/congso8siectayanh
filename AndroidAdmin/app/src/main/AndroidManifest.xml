@@ -33,6 +33,9 @@
             android:name=".BaoCaoThongKeActivity"
             android:exported="false" />
         <activity
+            android:name=".LichSuQuetActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
