@@ -11,7 +11,9 @@ Mở riêng AndroidAdmin trong Android Studio. Chạy FlutterApp bằng `flutter
 3. Gate chọn đúng sự kiện, tải trước sau khi mua, bật ngoại tuyến, nhập mã và thử lại cùng mã. Đồng bộ rồi kiểm tra lịch sử. Tắt ngoại tuyến và quét lại để xác nhận máy chủ báo đã dùng.
 4. Admin tải lại báo cáo. Customer tải lại ví vé. Kiểm tra số vé đã dùng và doanh thu.
 
-PostgreSQL 17 demo tạo lại 11 bảng và dữ liệu mẫu mỗi lần khởi động. Thanh toán mô phỏng. Chưa kết nối Supabase. Render Free dùng Node, thư mục gốc repo, Build Command `cd backend && npm ci --ignore-scripts && npm install --ignore-scripts --no-save @embedded-postgres/linux-x64@17.12.0-beta.19`, Start Command `bash backend/render-start.sh`. Cần ba mật khẩu trên và JWT_SECRET ngẫu nhiên từ 32 ký tự. Khi có Supabase, thiết lập DATABASE_URL và ánh xạ số điện thoại theo backend/README.md. Chế độ này không tự nạp dữ liệu mẫu.
+Render đang kết nối PostgreSQL bên ngoài trên Supabase qua Session Pooler, có 11 bảng bật RLS. Kiểm tra /health trả về storage = external. Sự kiện Kiểm thử QR Supabase 08 đã hết vé. Dùng sự kiện 10 còn vé hoặc tạo sự kiện mới khi demo. Thanh toán mô phỏng.
+
+Dùng thư mục gốc repo, cấu hình DATABASE_URL và các biến trong backend/README.md. Start Command: `NODE_EXTRA_CA_CERTS="$PWD/backend/prod-ca-2021.crt" bash backend/render-start.sh`. Thiếu DATABASE_URL thì script chuyển về dữ liệu tạm nếu đã cài PostgreSQL nhúng. Không chạy check-demo.js trên dữ liệu thật vì bài thử tạo hai vé và lịch sử quét.
 
 Chạy thử trên máy theo DEMO.md. Đổi địa chỉ trong hai ứng dụng thành `http://10.0.2.2:8000` khi sử dụng máy ảo với máy chủ local.
 
