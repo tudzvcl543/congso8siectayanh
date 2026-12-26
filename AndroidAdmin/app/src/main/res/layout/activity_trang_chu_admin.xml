@@ -120,6 +120,14 @@
             android:textSize="16sp"
             android:layout_marginBottom="15dp"/>
 
+        <Button
+            android:id="@+id/btnBaoCao"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="Báo cáo và thống kê"
+            android:textSize="16sp"
+            android:layout_marginBottom="15dp"/>
+
     </LinearLayout>
 
 </ScrollView>
