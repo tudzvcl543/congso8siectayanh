@@ -7,7 +7,7 @@ async function api(s,path,data){
  let j=await r.json();if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:'Kiểm tra lại dữ liệu');return j
 }
 function node(el,tag,text){let n=document.createElement(tag);n.textContent=text;el.append(n);return n}
-for(let [s,role,id] of [['g','gate','admin'],['c','customer','client']]){
+for(let [s,role,id] of [['g','admin','admin'],['c','customer','client']]){
  $(s).onsubmit=run(s,async()=>{
  keys[s]=(await api(s,'/auth/login',{username:role,password:$(s).elements[0].value})).access_token
  $(s).reset();$(s).hidden=true;$(id).hidden=false;msg(s,'');await (s==='g'?manage():shop())
@@ -27,7 +27,7 @@ async function shop(){
  let rows=(await api('c','/events')).events;$('events').replaceChildren()
  for(let a of rows){
  let box=node($('events'),'aside','#'+a.id+' '+a.name+' · Còn '+a.remaining+' vé '),b=node(box,'button','Đặt vé · '+money(a.price_vnd));b.disabled=!a.remaining
- b.onclick=run('c',async()=>{await api('c','/orders',{event_id:a.id,ticket_type_id:1});msg('c','Đặt vé thành công');await shop();if(keys.g)await manage()})
+ b.onclick=run('c',async()=>{await api('c','/orders',{event_id:a.id,ticket_type_id:a.ticket_types[0].id});msg('c','Đặt vé thành công');await shop();if(keys.g)await manage()})
  }
  let ts=(await api('c','/my-tickets')).tickets;$('tickets').replaceChildren()
  for(let t of ts){

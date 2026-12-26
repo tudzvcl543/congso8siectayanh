@@ -2,9 +2,8 @@ services:
   - type: web
     name: cong08-node
     runtime: node
-    rootDir: backend
-    buildCommand: npm ci --ignore-scripts
-    startCommand: npm start
+    buildCommand: cd backend && npm ci --ignore-scripts
+    startCommand: cd backend && npm start
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV
@@ -18,4 +17,12 @@ services:
       - key: GATE_PASSWORD
         sync: false
       - key: CUSTOMER_PASSWORD
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_PHONE
+        sync: false
+      - key: GATE_PHONE
+        sync: false
+      - key: CUSTOMER_PHONE
         sync: false

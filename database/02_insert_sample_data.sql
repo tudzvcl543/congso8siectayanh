@@ -8,11 +8,8 @@
 
 BEGIN;
 
--- Don dep du lieu demo cu (chi dung cho database demo rieng).
-(TRUNCATE TABLE
-    chuyen_nhuong, quet_ve, ve, don_ve, giu_cho,
-    ma_giam_gia, ghe, khu_vuc, loai_ve, su_kien, nguoi_dung
-RESTART IDENTITY CASCADE;)
+-- Chỉ dùng trên CSDL thử trống. Dừng nếu đã có dữ liệu.
+DO $$ BEGIN IF EXISTS (SELECT FROM nguoi_dung) OR EXISTS (SELECT FROM su_kien) THEN RAISE EXCEPTION 'Database must be empty'; END IF; END $$;
 
 -- 100 nguoi dung mau
 INSERT INTO nguoi_dung (so_dien_thoai, vai_tro)
@@ -128,6 +125,7 @@ SET da_ban = (
     WHERE v.loai_ve_id = lv.id
 );
 
+UPDATE ghe SET trang_thai = 'DA_BAN' WHERE id IN (SELECT ghe_id FROM ve WHERE ghe_id IS NOT NULL);
 -- 350 luot quet dau tien trong 500 ve
 -- Nguoi quet la cac tai khoan nhan vien (id 2..6)
 INSERT INTO quet_ve (ve_id, cong, thoi_diem, nguoi_quet_id, ket_qua, dong_bo_luc)
