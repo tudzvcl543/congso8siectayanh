@@ -12,7 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    EditText edtTaiKhoan, edtMatKhau;
+    EditText edtMatKhau;
     Button btnDangNhap;
 
     @Override
@@ -27,13 +27,34 @@ public class MainActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_main);
 
-        edtTaiKhoan = findViewById(R.id.edtTaiKhoan);
+
         edtMatKhau = findViewById(R.id.edtMatKhau);
         btnDangNhap = findViewById(R.id.btnDangNhap);
 
+        android.widget.RadioGroup roles=findViewById(R.id.roles);
+        android.widget.TextView status=findViewById(R.id.loginStatus);
+        android.widget.CheckBox show=findViewById(R.id.showPassword);
+        roles.check(R.id.adminRole);
+        roles.setOnCheckedChangeListener((group,id)->{
+            boolean gate=id==R.id.gateRole;
+            ((android.widget.TextView)findViewById(R.id.accountLabel)).setText(gate?"Tài khoản • gate":"Tài khoản • admin");
+            edtMatKhau.setText("");
+            edtMatKhau.setHint(gate?"Nhập mật khẩu kiểm soát":"Nhập mật khẩu quản trị");
+            show.setChecked(false);
+            status.setText("");
+        });
+        show.setOnCheckedChangeListener((box,on)->{
+            edtMatKhau.setTransformationMethod(on?null:android.text.method.PasswordTransformationMethod.getInstance());
+            edtMatKhau.setSelection(edtMatKhau.length());
+        });
+        edtMatKhau.setOnEditorActionListener((view,id,event)->{
+            if(id!=android.view.inputmethod.EditorInfo.IME_ACTION_DONE)return false;
+            if(btnDangNhap.isEnabled())btnDangNhap.performClick();
+            return true;
+        });
         btnDangNhap.setOnClickListener(v -> {
 
-            String taiKhoan = edtTaiKhoan.getText().toString().trim();
+            String taiKhoan = roles.getCheckedRadioButtonId()==R.id.gateRole?"gate":"admin";
             String matKhau = edtMatKhau.getText().toString();
 
             // Kiểm tra tài khoản và mật khẩu có bị trống không
@@ -46,7 +67,10 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
-            String url=((EditText)findViewById(R.id.serverUrl)).getText().toString();
+            String url="https://congso8siectayanh-node.onrender.com";
+            status.setText("Đang kết nối máy chủ…");
+            show.setChecked(false);
+            for(int i=0;i<roles.getChildCount();i++)roles.getChildAt(i).setEnabled(false);
             btnDangNhap.setEnabled(false);
             GateApi.worker.execute(()->{
                 try{
@@ -56,13 +80,17 @@ public class MainActivity extends AppCompatActivity {
                         GateApi.current=session;
                         edtMatKhau.setText("");
                         btnDangNhap.setEnabled(true);
+                        status.setText("");
+                        for(int i=0;i<roles.getChildCount();i++)roles.getChildAt(i).setEnabled(true);
                         if(session.user.equals("gate")) startActivity(new Intent(this,KiemSoatCongActivity.class));
                         else startActivity(new Intent(this,LiveEvents.class));
                     });
                 }catch(Exception err){
                     runOnUiThread(()->{
                         btnDangNhap.setEnabled(true);
-                        Toast.makeText(this,"Đăng nhập thất bại • "+err.getMessage(),Toast.LENGTH_LONG).show();
+                        status.setText("");
+                        for(int i=0;i<roles.getChildCount();i++)roles.getChildAt(i).setEnabled(true);
+                        status.setText("Tài khoản "+taiKhoan+" • "+err.getMessage());
                     });
                 }
             });

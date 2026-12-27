@@ -1,8 +1,15 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="#F2F6FA" android:padding="18dp" android:layout_width="match_parent" android:layout_height="match_parent">
-    <TextView android:id="@+id/liveTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#113653" android:textSize="24sp" android:textStyle="bold" android:paddingTop="22dp"/>
-    <TextView android:id="@+id/liveSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:paddingVertical="12dp" android:textColor="#006857"/>
-    <Button android:id="@+id/liveAction" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tạo sự kiện"/>
-    <Button android:id="@+id/liveReport" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Báo cáo bán vé"/>
-    <Button android:id="@+id/liveGate" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Kiểm soát cổng"/>
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/liveItems" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="#F2F6F8" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="18dp" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/ui_ink" android:padding="17dp" android:orientation="vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CỔNG 08     /     VẬN HÀNH" android:textStyle="bold" android:textSize="12sp" android:textColor="#77E4CE"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/liveTitle" android:layout_marginTop="6dp" android:textStyle="bold" android:textSize="24sp" android:textColor="#FFFFFF"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/liveSummary" android:layout_marginTop="10dp" android:textSize="16sp" android:textColor="#FFFFFF"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+<Button android:layout_width="0dp" android:layout_height="wrap_content" android:id="@+id/liveAction" android:text="+ Tạo mới" android:background="@drawable/ui_sea" android:textStyle="bold" android:textSize="14sp" android:textColor="#FFFFFF" android:textAllCaps="false" android:backgroundTint="@null" android:minHeight="50dp" android:layout_weight="1" android:layout_margin="2dp" android:padding="4dp"/>
+<Button android:layout_width="0dp" android:layout_height="wrap_content" android:id="@+id/liveReport" android:text="Báo cáo" android:background="@drawable/ui_mist" android:textStyle="bold" android:textSize="14sp" android:textColor="#07594F" android:textAllCaps="false" android:backgroundTint="@null" android:minHeight="50dp" android:layout_weight="1" android:layout_margin="2dp" android:padding="4dp"/>
+<Button android:layout_width="0dp" android:layout_height="wrap_content" android:id="@+id/liveGate" android:text="Soát vé" android:background="@drawable/ui_mist" android:textStyle="bold" android:textSize="14sp" android:textColor="#07594F" android:textAllCaps="false" android:backgroundTint="@null" android:minHeight="50dp" android:layout_weight="1" android:layout_margin="2dp" android:padding="4dp"/>
+</LinearLayout>
+<EditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/search" android:background="@drawable/ui_paper" android:padding="14dp" android:layout_marginTop="10dp" android:textSize="15sp" android:textColor="#143247" android:hint="Tìm sự kiện…" android:singleLine="true" android:inputType="text" android:textColorHint="#536C7D"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/listLabel" android:padding="8dp" android:textStyle="bold" android:textSize="13sp" android:textColor="#006857"/>
+<androidx.recyclerview.widget.RecyclerView android:layout_width="match_parent" android:layout_height="0dp" android:id="@+id/liveItems" android:layout_weight="1" android:clipToPadding="false" android:paddingBottom="20dp"/>
 </LinearLayout>

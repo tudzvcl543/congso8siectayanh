@@ -16,18 +16,35 @@ public class LiveEvents extends Activity {
     private Button action;
     private GateApi api;
     private boolean working;
+    private EditText search;
+    private List<Row> data=Collections.emptyList();
+    private void filter(){
+        String key=search.getText().toString().trim().toLowerCase(Locale.ROOT);
+        List<Row> visible=new ArrayList<>();
+        for(Row row:data)if(row.title.toLowerCase(Locale.ROOT).contains(key))visible.add(row);
+        TextView label=findViewById(R.id.listLabel);
+        label.setText(visible.isEmpty()?(working?"Đang tải…":"Không có sự kiện phù hợp"):
+            visible.size()+" sự kiện  •  "+(report?"Tỷ lệ vào cổng trên vé đã bán":"Chạm để xem chi tiết"));
+        list.setAdapter(new Rows(visible));
+    }
 
     @Override protected void onCreate(Bundle state){
         super.onCreate(state);
         api=GateApi.current;
         if(api==null||!"admin".equals(api.user)){finish();return;}
         setContentView(R.layout.activity_live_list);
-        ((TextView)findViewById(R.id.liveTitle)).setText(report?"Báo cáo theo sự kiện":"Cổng 08 • Sự kiện");
+        ((TextView)findViewById(R.id.liveTitle)).setText(report?"Báo cáo theo sự kiện":"Tổng quan");
         summary=findViewById(R.id.liveSummary);
         list=findViewById(R.id.liveItems);
         list.setLayoutManager(new LinearLayoutManager(this));
+        search=findViewById(R.id.search);
+        search.addTextChangedListener(new android.text.TextWatcher(){
+            public void beforeTextChanged(CharSequence s,int i,int n,int a){}
+            public void onTextChanged(CharSequence s,int i,int n,int a){}
+            public void afterTextChanged(android.text.Editable e){filter();}
+        });
         action=findViewById(R.id.liveAction);
-        if(report)action.setText("Cập nhật từ máy chủ");
+        if(report)action.setText("Làm mới");
         action.setOnClickListener(v->{if(report)load(null);else create();});
         Button next=findViewById(R.id.liveReport);
         if(report)next.setVisibility(View.GONE);
@@ -62,7 +79,7 @@ public class LiveEvents extends Activity {
         working=true;action.setEnabled(false);
         summary.setText("Đang tải…");
         GateApi.worker.execute(()->{
-            List<String> rows=new ArrayList<>(), details=new ArrayList<>();
+            List<Row> rows=new ArrayList<>();
             String message;
             try{
                 if(create!=null)api.call("/events",create);
@@ -80,34 +97,70 @@ public class LiveEvents extends Activity {
                         JSONObject t=types.getJSONObject(j);
                         info.append(t.getString("name")).append(" • ").append(t.getInt("sold")).append("/").append(t.getInt("capacity")).append(" • ").append(money(t.getLong("price_vnd"))).append("\n");
                     }
-                    details.add(info.toString());
-                    rows.add(title+"\n"+line);
+                    int count=e.getInt("sold");
+                    int rate=count==0?-1:(int)Math.round(100.0*e.getInt("checked")/count);
+                    rows.add(new Row(title,line,info.toString(),report?rate:-2));
                 }
-                message=report?"Đã bán "+sold+"   •   Đã vào "+checked+"\nDoanh thu "+money(total):rows.size()+" sự kiện • Dữ liệu máy chủ";
+                message="Đã bán "+sold+"   •   Đã vào "+checked+"\nDoanh thu "+money(total);
             }catch(Exception err){rows.clear();message="Chưa tải được • "+err.getMessage();}
             String result=message;
             runOnUiThread(()->{
                 if(isDestroyed()||isFinishing())return;
                 working=false;action.setEnabled(true);summary.setText(result);
-                list.setAdapter(new Rows(rows,details));
+                data=rows;filter();
             });
         });
     }
     static String money(long value){return String.format(new Locale("vi","VN"),"%,d đ",value);}
-    static class Item extends RecyclerView.ViewHolder {Item(TextView text){super(text);}}
+    static class Row {
+        final String title,line,detail;
+        final int rate;
+        Row(String title,String line,String detail,int rate){
+            this.title=title;this.line=line;this.detail=detail;this.rate=rate;
+        }
+    }
+    static class Item extends RecyclerView.ViewHolder {
+        final TextView title,line;
+        final ProgressBar bar;
+        Item(LinearLayout card){
+            super(card);
+            android.content.Context c=card.getContext();
+            int p=Math.round(16*c.getResources().getDisplayMetrics().density);
+            RecyclerView.LayoutParams params=new RecyclerView.LayoutParams(-1,-2);
+            params.bottomMargin=p*2/3;
+            card.setLayoutParams(params);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setBackgroundResource(R.drawable.ui_paper);
+            card.setPadding(p,p,p,p);
+            title=new TextView(c);
+            title.setTextSize(17);title.setTextColor(0xff102e43);
+            title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            card.addView(title);
+            line=new TextView(c);
+            line.setTextSize(14);line.setTextColor(0xff146959);
+            line.setPadding(0,p/2,0,0);
+            card.addView(line);
+            bar=new ProgressBar(c,null,android.R.attr.progressBarStyleHorizontal);
+            bar.setProgressTintList(android.content.res.ColorStateList.valueOf(0xff008371));
+            bar.setMax(100);
+            card.addView(bar,-1,p);
+        }
+    }
     static class Rows extends RecyclerView.Adapter<Item>{
-        final List<String> items;
-        final List<String> details; Rows(List<String> data,List<String> info){items=data;details=info;}
+        final List<Row> items;
+        Rows(List<Row> data){items=data;}
         public int getItemCount(){return items.size();}
         public Item onCreateViewHolder(ViewGroup parent,int type){
-            TextView text=new TextView(parent.getContext());
-            int p=(int)(14*text.getResources().getDisplayMetrics().density);
-            text.setPadding(p,p,p,p);text.setTextSize(16);text.setTextColor(0xff153755);
-            text.setLineSpacing(p/3,1f);
-            RecyclerView.LayoutParams params=new RecyclerView.LayoutParams(-1,-2);params.bottomMargin=p/2;
-            text.setLayoutParams(params);text.setBackgroundColor(0xffffffff);
-            return new Item(text);
+            return new Item(new LinearLayout(parent.getContext()));
         }
-        public void onBindViewHolder(Item item,int pos){((TextView)item.itemView).setText(items.get(pos));item.itemView.setOnClickListener(v->v.getContext().startActivity(new Intent(v.getContext(),LiveDetail.class).putExtra("info",details.get(pos))));}
+        public void onBindViewHolder(Item item,int pos){
+            Row row=items.get(pos);
+            item.title.setText(row.title);
+            item.line.setText(row.line+(row.rate>=0?"   •   "+row.rate+"%":row.rate==-1?"   •   Chưa bán vé":""));
+            item.bar.setVisibility(row.rate>=0?View.VISIBLE:View.GONE);
+            item.bar.setProgress(Math.max(0,row.rate));
+            item.itemView.setOnClickListener(v->v.getContext().startActivity(
+                new Intent(v.getContext(),LiveDetail.class).putExtra("info",row.detail)));
+        }
     }
 }

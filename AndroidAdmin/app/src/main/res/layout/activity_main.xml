@@ -1,81 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#F4F7FC">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:padding="40dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="EVENT ADMIN"
-            android:textSize="30sp"
-            android:textStyle="bold"
-            android:textColor="#1565C0"
-            android:layout_marginBottom="12dp"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="HỆ THỐNG QUẢN LÝ BÁN VÉ SỰ KIỆN"
-            android:textSize="15sp"
-            android:textColor="#555555"
-            android:gravity="center"
-            android:layout_marginBottom="40dp"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Đăng nhập máy chủ vé"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:textColor="#222222"
-            android:layout_marginBottom="24dp"/>
-
-        <EditText android:id="@+id/serverUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Địa chỉ API" android:inputType="textUri" android:singleLine="true" android:text="https://congso8siectayanh-node.onrender.com"/>
-        <EditText
-            android:id="@+id/edtTaiKhoan"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Tài khoản admin hoặc gate"
-            android:inputType="text"
-            android:padding="14dp"
-            android:backgroundTint="#1565C0"/>
-
-        <EditText
-            android:id="@+id/edtMatKhau"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Mật khẩu"
-            android:inputType="textPassword"
-            android:padding="14dp"
-            android:layout_marginTop="16dp"
-            android:backgroundTint="#1565C0"/>
-
-        <Button
-            android:id="@+id/btnDangNhap"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="ĐĂNG NHẬP"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginTop="28dp"
-            android:backgroundTint="#1565C0"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Quản trị viên và nhân viên kiểm soát"
-            android:textSize="13sp"
-            android:textColor="#777777"
-            android:layout_marginTop="30dp"/>
-
-    </LinearLayout>
-
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:background="#F2F6F8" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="18dp" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/ui_ink" android:padding="24dp" android:layout_marginTop="20dp" android:orientation="vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CỔNG 08     /     VẬN HÀNH" android:textStyle="bold" android:textSize="12sp" android:textColor="#77E4CE"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Đăng nhập" android:layout_marginTop="17dp" android:textStyle="bold" android:textSize="30sp" android:textColor="#FFFFFF"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Chọn vai trò để vào hệ thống bán vé." android:layout_marginTop="6dp" android:textSize="15sp" android:textColor="#D0E4F0"/>
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Vai trò" android:layout_marginTop="26dp" android:textStyle="bold" android:textSize="15sp" android:textColor="#143247"/>
+<RadioGroup android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/roles" android:background="@drawable/ui_paper" android:padding="10dp" android:layout_marginTop="8dp" android:orientation="vertical">
+<RadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/adminRole" android:text="Quản trị viên" android:textSize="15sp" android:textColor="#143247" android:checked="true" android:minHeight="48dp" android:buttonTint="#007465"/>
+<RadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/gateRole" android:text="Nhân viên kiểm soát" android:textSize="15sp" android:textColor="#143247" android:minHeight="48dp" android:buttonTint="#007465"/>
+</RadioGroup>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/accountLabel" android:text="Tài khoản • admin" android:layout_marginTop="10dp" android:textSize="15sp" android:textColor="#006857"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mật khẩu" android:layout_marginTop="20dp" android:textStyle="bold" android:textSize="15sp" android:textColor="#143247"/>
+<EditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/edtMatKhau" android:background="@drawable/ui_paper" android:padding="16dp" android:layout_marginTop="8dp" android:textSize="15sp" android:textColor="#143247" android:hint="Nhập mật khẩu quản trị" android:inputType="textPassword" android:singleLine="true" android:imeOptions="actionDone" android:textColorHint="#607689" android:saveEnabled="false"/>
+<CheckBox android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/showPassword" android:text="Hiện mật khẩu" android:textSize="15sp" android:textColor="#143247" android:buttonTint="#007465" android:minHeight="48dp"/>
+<Button android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/btnDangNhap" android:text="Đăng nhập" android:background="@drawable/ui_sea" android:layout_marginTop="10dp" android:textStyle="bold" android:textSize="14sp" android:textColor="#FFFFFF" android:textAllCaps="false" android:backgroundTint="@null" android:minHeight="50dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/loginStatus" android:layout_marginTop="12dp" android:textSize="15sp" android:textColor="#A62931" android:accessibilityLiveRegion="polite"/>
+</LinearLayout>
 </ScrollView>
